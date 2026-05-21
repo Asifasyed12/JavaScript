@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        function getData(tapasaya){
+            console.log("fetching dataaaaaaaaaaaaaaaaa.........");
+            tapasaya();
+        }
+
+        getData(()=>{
+            console.log("save to database")
+        })
+
+        getData(()=>{
+            console.log("place the data on UI")
+        })
+
+        // map is called as call back function(after the completion of one task only next task takes place)
+    </script>
+</body>
+</html>

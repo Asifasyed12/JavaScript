@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student List</title>
+  </head>
+  <body>
+    <input type="text" placeholder="enter name" id="input_field" />
+    <button onclick="addstudent()">ADD Student</button>
+
+    <ul id="student_list">
+      <li></li>
+    </ul>
+
+    <script>
+        onload=function(){
+            loadstudents()
+        }
+      function getStudentsFromStorage() {
+        let students = localStorage.getItem("students");
+        return students ? JSON.parse(students) : [];
+      }
+
+      function addstudent() {
+        let student_field = document.getElementById("input_field");
+
+        if (student_field.value === "") {
+          alert("oye first ne name enter cheyyi");
+          return;
+        }
+
+        let existingstudents = getStudentsFromStorage();
+
+        existingstudents.push(student_field.value);
+
+        localStorage.setItem("students", JSON.stringify(existingstudents));
+
+        student_field.value = "";
+
+        loadstudents();
+      }
+
+      function loadstudents() {
+        let studentslist = document.getElementById("student_list");
+        studentslist.innerHTML = "";
+
+        let existingstudents = getStudentsFromStorage();
+
+        existingstudents.forEach(function (i, index) {
+          console.log(i, index);
+          let li = document.createElement("li");
+          li.innerHTML = ` ${i} <button onclick="deletestudents(${index})">Delete</button>`;
+          studentslist.appendChild(li);
+        });
+      }
+      function deletestudents(id) {
+        let existingstudents = getStudentsFromStorage();
+        console.log(existingstudents);
+        existingstudents.splice(id, 1);
+        localStorage.setItem("students", JSON.stringify(existingstudents));
+        loadstudents();
+      }
+
+      loadstudents();
+    </script>
+  </body>
+</html>

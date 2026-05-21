@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+      // if we want to do a particular task we need more time it will give the o/p in the future the result is not predicted.there are 3 stmts 1.pending(data should get backend) 2.resolve(fulfilled,succesfully excetued), 3.rejected(reject) 
+    let p=new Promise((resolve,reject)=>{
+         //let success=true;
+        let success=false;
+        if(success){
+            resolve("food prepared")
+        }else{
+            reject("food is not prepared")
+        }
+        })
+
+    // console.log(p)
+    p.then((result)=>{  //then=resolve
+        console.log(result)
+    }).catch((error)=>{  //catch=rejecty
+        console.log(error)
+    })
+
+    console.log(p)
+    </script>
+
+
+</body>
+</html> 
